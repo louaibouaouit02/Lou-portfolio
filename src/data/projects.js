@@ -1,5 +1,3 @@
-// src/data/projects.js
-
 import lab1 from '../assets/images/lab1.png';
 import lab2 from '../assets/images/lab2.jpg';
 import lab3 from '../assets/images/lab3.jpg';
@@ -13,7 +11,7 @@ const projects = [
     id: 1,
     title: "Lab 1: HTML & CSS Basics",
     description: "Exercises to structure and style web pages with HTML and CSS.",
-    image: lab1, 
+    image: lab1,
     technologies: ["HTML", "CSS"],
     metrics: "Beginner level",
     demoUrl: "https://example.com/lab1",
