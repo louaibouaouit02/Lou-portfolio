@@ -20,13 +20,13 @@ const Contact = () => {
   const [status, setStatus] = useState({ type: "", message: "" });
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!formData.name || !formData.email || !formData.message) {
@@ -40,12 +40,36 @@ const Contact = () => {
       return;
     }
 
-    setStatus({
-      type: "success",
-      message: "Message sent successfully, I'll get back to you soon.",
-    });
+    try {
+      const response = await fetch("https://formspree.io/f/xaqndjvq", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-    setFormData({ name: "", email: "", message: "" });
+      if (response.ok) {
+        setStatus({
+          type: "success",
+          message: "Message sent successfully! I'll get back to you soon.",
+        });
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setStatus({
+          type: "error",
+          message: "Something went wrong. Please try again.",
+        });
+      }
+    // eslint-disable-next-line no-unused-vars
+    } catch (error) {
+      setStatus({
+        type: "error",
+        message: "Network error. Please try again later.",
+      });
+    }
+
     setTimeout(() => setStatus({ type: "", message: "" }), 5000);
   };
 
@@ -85,7 +109,7 @@ const Contact = () => {
         </FadeIn>
 
         <div className="grid md:grid-cols-2 gap-12">
-          {/* Form */}
+          {/* FORM */}
           <FadeIn delay={100}>
             <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -113,7 +137,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white"
-                    placeholder="Your.email@example.com"
+                    placeholder="your.email@example.com"
                   />
                 </div>
 
@@ -133,7 +157,7 @@ const Contact = () => {
 
                 <button
                   type="submit"
-                  className="w-full px-6 py-3 bg-primary text-black rounded-xl flex items-center justify-center gap-2"
+                  className="w-full px-6 py-3 bg-primary text-black rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition"
                 >
                   <span>Send Message</span>
                   <Send className="w-5 h-5" />
@@ -154,7 +178,7 @@ const Contact = () => {
             </div>
           </FadeIn>
 
-          {/* Contact info */}
+          {/* CONTACT INFO */}
           <FadeIn delay={200}>
             <div className="space-y-8">
               <div>
@@ -162,11 +186,10 @@ const Contact = () => {
                   Let's Connect
                 </h3>
                 <p className="text-white/60">
-                  I'm always open to discussing new projects or ideas.
+                  I'm always open to discussing new projects or opportunities.
                 </p>
               </div>
 
-              {/* Email */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <div className="flex gap-4">
                   <Mail className="w-6 h-6 text-primary" />
@@ -182,7 +205,6 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Location */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <div className="flex gap-4">
                   <MapPin className="w-6 h-6 text-primary" />
@@ -195,7 +217,6 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Socials */}
               <div className="flex gap-4">
                 {Object.entries(SOCIAL_LINKS).map(([platform, url]) => {
                   const Icon = socialIcons[platform];
@@ -206,9 +227,9 @@ const Contact = () => {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-4 bg-white/5 rounded-xl border border-white/10"
+                        className="p-4 bg-white/5 rounded-xl border border-white/10 hover:border-primary/50 transition"
                       >
-                        <Icon className="w-6 h-6 text-white/60" />
+                        <Icon className="w-6 h-6 text-white/60 hover:text-primary transition" />
                       </a>
                     )
                   );

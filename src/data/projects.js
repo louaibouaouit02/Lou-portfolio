@@ -1,21 +1,29 @@
 // src/data/projects.js
 
+import lab1 from '../assets/images/lab1.png';
+import lab2 from '../assets/images/lab2.jpg';
+import lab3 from '../assets/images/lab3.jpg';
+import lab4 from '../assets/images/lab4.jpg';
+import lab5 from '../assets/images/lab5.jpg';
+import lab6 from '../assets/images/lab6.jpg';
+import lab7 from '../assets/images/lab7.jpg';
+
 const projects = [
   {
     id: 1,
     title: "Lab 1: HTML & CSS Basics",
     description: "Exercises to structure and style web pages with HTML and CSS.",
-    image: "/images/lab1.png", 
+    image: lab1, 
     technologies: ["HTML", "CSS"],
     metrics: "Beginner level",
     demoUrl: "https://example.com/lab1",
-    githubUrl: "https://github.com/yourusername/lab1-html-css"
+    githubUrl: "https://github.com/louaibouaouit02/caw-labs/tree/main/Lab1/lab-exo3"
   },
   {
     id: 2,
     title: "Lab 2: Git & GitHub/GitLab",
     description: "Learn Git basics and push your projects to GitHub/GitLab.",
-    image: "/images/lab2.jpg",
+    image: lab2,
     technologies: ["Git", "GitHub"],
     metrics: "Version Control Practice",
     demoUrl: "https://example.com/lab2",
@@ -25,7 +33,7 @@ const projects = [
     id: 3,
     title: "Lab 3: Node.js & NPM",
     description: "Basic Node.js scripts, modules, and NPM package usage.",
-    image: "/images/lab3.jpg",
+    image: lab3,
     technologies: ["Node.js", "NPM", "JavaScript"],
     metrics: "Server-side JS",
     demoUrl: "https://example.com/lab3",
@@ -35,7 +43,7 @@ const projects = [
     id: 4,
     title: "Lab 4: Unit Testing with Jest",
     description: "Learn Jest and test your JavaScript modules.",
-    image: "/images/lab4.jpg",
+    image: lab4,
     technologies: ["Jest", "Testing", "JavaScript"],
     metrics: "Unit testing",
     demoUrl: "https://example.com/lab4",
@@ -45,7 +53,7 @@ const projects = [
     id: 5,
     title: "Lab 5: React Components",
     description: "Build interactive React components and handle events.",
-    image: "/images/lab5.jpg",
+    image: lab5,
     technologies: ["React", "JavaScript", "HTML", "CSS"],
     metrics: "Front-end Practice",
     demoUrl: "https://example.com/lab5",
@@ -55,7 +63,7 @@ const projects = [
     id: 6,
     title: "Lab 6: Advanced JS Concepts",
     description: "Work on advanced JavaScript concepts and patterns.",
-    image: "/images/lab6.jpg",
+    image: lab6,
     technologies: ["JavaScript", "ES6+", "Async"],
     metrics: "Intermediate",
     demoUrl: "https://example.com/lab6",
@@ -65,7 +73,7 @@ const projects = [
     id: 7,
     title: "Lab 7: Full Stack Project",
     description: "Combine front-end and back-end skills to build a full-stack project.",
-    image: "/images/lab7.jpg",
+    image: lab7,
     technologies: ["React", "Node.js", "MongoDB", "Express"],
     metrics: "Advanced",
     demoUrl: "https://example.com/lab7",
